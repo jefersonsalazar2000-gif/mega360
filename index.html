@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MEGA STORE 360</title>
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Tienda afiliada con productos top. Sube y edita productos, y añade tu tag de Amazon.">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">🐾</div>
+      <div>
+        <div style="font-size:14px;color:#94a3b8;line-height:1">Bienvenido a</div>
+        <div style="font-size:18px">MEGA STORE 360</div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="toolbar">
+        <input id="q" class="search" type="search" placeholder="Buscar productos (ej. perro, gato, juguete, cama)">
+        <select id="category">
+          <option value="">Todas las categorías</option>
+        </select>
+        <a class="btn" id="youtubeBtn" href="http://www.youtube.com/@SABIDURIAANIMAL86" target="_blank" rel="noopener">YouTube</a>
+        <a class="btn" href="admin.html">Administrar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice" id="affiliateNotice" style="display:none"></div>
+    <div id="resultsCount" class="small" style="margin:8px 0 12px"></div>
+    <div id="grid" class="grid"></div>
+
+    <section class="footer">
+      <p><strong>Aviso de responsabilidad (Amazon Associates):</strong> Como asociado de Amazon, gano con las compras que cumplan los requisitos. Los precios y la disponibilidad pueden cambiar sin previo aviso.</p>
+      <p class="small">Sugerencia: agrega tu tag de afiliado y tus productos en <a href="admin.html">Administrar</a>. En móvil y web verás el mismo diseño (responsive).</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

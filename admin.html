@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Administrador - MEGA STORE 360</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">🛠️</div>
+      <div>
+        <div style="font-size:14px;color:#94a3b8;line-height:1">Panel</div>
+        <div style="font-size:18px">Administrador</div>
+      </div>
+    </div>
+    <div class="right">
+      <a class="btn" href="index.html">Ver Tienda</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      <strong>Importante:</strong> Este panel guarda cambios <em>en tu navegador</em> (LocalStorage). Para publicar en GitHub Pages / Netlify, exporta el catálogo y reemplaza el archivo <code>products.json</code> del repositorio con el que descargues aquí.
+    </div>
+
+    <section style="margin-top:16px;display:grid;gap:12px">
+      <div class="card" style="padding:14px">
+        <h3>Configuración</h3>
+        <div class="grid" style="grid-template-columns: repeat(1,minmax(0,1fr))">
+          <div>
+            <label>Etiqueta de Afiliado de Amazon (tag)</label>
+            <input id="affiliateTag" placeholder="ej: kaninosabioan-20">
+            <p class="small">Se añadirá automáticamente como <code>?tag=TU_TAG</code> a los enlaces de Amazon.</p>
+          </div>
+          <div>
+            <label>URL del canal de YouTube</label>
+            <input id="youtubeUrl" placeholder="https://www.youtube.com/@SABIDURIAANIMAL86">
+          </div>
+          <div>
+            <button id="saveConfig">Guardar configuración</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:14px">
+        <h3>Productos</h3>
+        <div class="toolbar">
+          <button id="addProduct">Agregar producto</button>
+          <button class="secondary" id="importProducts">Importar JSON</button>
+          <button class="secondary" id="exportProducts">Exportar JSON</button>
+          <input type="file" id="fileInput" accept=".json" style="display:none">
+        </div>
+        <div style="overflow:auto">
+          <table class="table" id="productsTable">
+            <thead>
+              <tr>
+                <th>Imagen</th><th>Título</th><th>Categoría</th><th>Precio</th><th>ASIN / Enlace</th><th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <template id="rowTemplate">
+      <tr>
+        <td style="width:72px">
+          <img class="responsive" style="width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.1)">
+        </td>
+        <td contenteditable="true" class="title"></td>
+        <td contenteditable="true" class="category"></td>
+        <td contenteditable="true" class="price"></td>
+        <td>
+          <div contenteditable="true" class="asin"></div>
+          <div class="small">ASIN (ej: B08N5WRWNW) o URL de Amazon</div>
+        </td>
+        <td style="white-space:nowrap">
+          <button class="secondary editImage">Imagen</button>
+          <button class="secondary delete">Eliminar</button>
+        </td>
+      </tr>
+    </template>
+
+    <input type="file" id="imagePicker" accept="image/*" style="display:none">
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
